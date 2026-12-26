@@ -3,7 +3,7 @@ import pymupdf
 def extract_pdf_text(pdf_path):
     doc = pymupdf.open(pdf_path)
     pages = [
-        {"page": page.number, "text": page.get_text()} 
+        {"number": page.number, "text": page.get_text()} 
         for page in doc if page.number < 4
     ]
     return pages

@@ -1,6 +1,8 @@
 services:
   api:
     build: .
+    env_file:
+      - .env
     container_name: prodist-rag-api
     command: uv run uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload --reload-dir app
     volumes:

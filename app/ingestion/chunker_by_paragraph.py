@@ -6,7 +6,7 @@ TITLE_REGEX = re.compile(
     r'(?=\d+(?:-[A-Z])?\.)'                           
 )
 
-def chunker_by_paragraph(page, title=''):
+def chunk_by_paragraph(page, title=''):
     chunks = []
 
     for paragraph in page['text'].split(".\n"):

@@ -1,7 +1,7 @@
 from transformers import AutoTokenizer
+from app.config import EMBEDDING_MODEL_NAME
 
-MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-tokenizer = AutoTokenizer.from_pretrained(MODEL)
+tokenizer = AutoTokenizer.from_pretrained(EMBEDDING_MODEL_NAME)
 
 def chunk_by_token(page, max_tokens=128, overlap=25):
     tokens = tokenizer(

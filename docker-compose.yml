@@ -7,6 +7,7 @@ services:
     command: uv run uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload --reload-dir app
     volumes:
       - .:/app
+      - hf_cache:/root/.cache/huggingface
     ports:
       - "8001:8001"
     networks:
@@ -29,3 +30,4 @@ networks:
 
 volumes:
   chroma_db:
+  hf_cache:
